@@ -1,9 +1,23 @@
-<div class="flex flex-col items-center gap-5">
-  <h1>{{ title }}</h1>
-  <h3>Counter : {{ counter }}</h3>
+<section class="min-h-screen bg-base-200 flex items-center justify-center select-none">
+  <article class="card bg-base-100 shadow-xl w-96">
+    <div class="card-body items-center text-center">
+      <h1 class="card-title text-4xl mb-4">{{ title }}</h1>
 
-  <section class="flex gap-5">
-    <button (click)="increment()" class="btn btn-primary" >Increment</button>
-    <button (click)="decrement()" class="btn btn-secondary" >Decrement</button>
-  </section>
-</div>
+      <div class="stat">
+        <div class="stat-title">Conteo Actual</div>
+        <div class="stat-value text-primary">{{ counter }}</div>
+        <div class="stat-desc">Rango: {{ minValue }} a {{ maxValue }}</div>
+      </div>
+
+      <div class="flex gap-4 mt-6">
+        <button (click)="decrement()" class="btn btn-secondary btn-lg" [disabled]="isMinReached()">
+          Decrement
+        </button>
+
+        <button (click)="increment()" class="btn btn-primary btn-lg" [disabled]="isMaxReached()">
+          Increment
+        </button>
+      </div>
+    </div>
+  </article>
+</section>

@@ -8,25 +8,28 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CounterPage {
-  title: string = 'Counter Page';
   counter: number = 0;
-
-  increment() {
-    this.counter += 1;
-    console.log('increment');
-  }
+  maxValue: number = 5;
+  minValue: number = 0;
+  title: string = 'Counter Page';
 
   decrement() {
-    this.counter -= 1;
-    console.log('decrement');
+    if (this.counter > this.minValue) {
+      this.counter -= 1;
+    }
+  }
+
+  increment() {
+    if (this.counter < this.maxValue) {
+      this.counter += 1;
+    }
+  }
+
+  isMaxReached(): boolean {
+    return this.counter >= this.maxValue;
+  }
+
+  isMinReached(): boolean {
+    return this.counter <= this.minValue;
   }
 }
-
-// TODO: Agregar botones para incrementar y decrementar el contador
-// Suscribirse a los cambios del contador y mostrar el valor actual
-// Agregar un límite máximo y mínimo para el contador
-// Agregar estilos con Tailwind CSS
-
-// Suscription al cambio del contador
-// Definir un maximo y minimo
-// // Deshabilitar botones cuando se llegue a esos valores
